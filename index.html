@@ -355,7 +355,8 @@
   <div class="wrap">
     <div class="prose">
       <h2>What this becomes</h2>
-      <p>Tend is chapter one. The same harness, pointed at different quiet moments, is a quarter of roadmap. These are the four I would pitch in week one, in build order, and because show beats tell, each one is working below. Press the buttons.</p>
+      <p>Tend is chapter one. The same harness, pointed at different quiet moments, is a quarter of roadmap. These are the five I would pitch in week one, in build order, and because show beats tell, each one is working below. Press the buttons.</p>
+      <p>If the list looks familiar, it should. Your open Lifecycle Marketing Lead role names its pillars: acquisition, activation, retention, referrals, and experiments, across email and SMS, with AI applied creatively. What follows is that job description, built.</p>
     </div>
 
     <div class="sketch-block">
@@ -370,7 +371,7 @@
         </div>
         <div class="mini-note">
           <span class="tag">Why it works</span>
-          The agent confirms the sitter, points to the clinician's own prep checklist instead of giving medical instructions, and handles only the comfort logistics itself. When nerves show up in the reply, it does not soothe and move on: it flags a human guide, who checks in before the session begins.
+          Mindbloom's guides already text their clients around sessions, and that is exactly why this agent exists: it closes the logistics loops (sitter, checklist, space) before they ever reach the guide, so unlimited guide messaging gets spent on care instead of scheduling. When nerves show up in the reply, it does not soothe and move on: it flags the guide, who checks in before the session begins.
         </div>
       </div>
     </div>
@@ -441,6 +442,22 @@
         <div class="mini-note">
           <span class="tag">Why it works</span>
           The copilot never sends. It drafts in the guide&rsquo;s voice, runs the same claims and crisis checks as Tend, and leaves its strikethroughs visible so the human sees exactly what the guardrails caught. A guide&rsquo;s queue moves twice as fast, and every word still passes through human hands.
+        </div>
+      </div>
+    </div>
+    <div class="sketch-block">
+      <div class="prose">
+        <h3>5 · Referral engine</h3>
+        <p>Client love is the best acquisition channel a mental health brand can have, and the easiest one to ruin with a pushy ask. Referrals run on timing and dignity.</p>
+      </div>
+      <div class="sketch-row">
+        <div>
+          <div class="mini-screen" id="mini-referral" aria-live="polite"></div>
+          <div class="mini-controls"><button class="btn" id="play-referral" data-mini="referral">Play: after a great outcome</button></div>
+        </div>
+        <div class="mini-note">
+          <span class="tag">Why it works</span>
+          The ask arrives only after a genuinely great outcome, opens with no pressure, and hands the message to the client instead of scripting one for them, because a friend telling the honest version beats any copy the brand could write. The agent never asks twice, and an unused link is never mentioned again.
         </div>
       </div>
     </div>
@@ -712,6 +729,14 @@
       { inn: 'ups and downs tbh. better than last year though' },
       { out: 'Ups and downs is a real answer, thank you for it. If it would ever help to talk about what maintenance looks like, a guide who already knows your history can call this week. And if not: better than last year counts, Jordan.' },
       { sys: 'reply routed to guide review · no automated follow-up scheduled' }
+    ],
+    referral: [
+      { sys: 'Priya rated her program 10/10 and told her guide: "I feel like myself again"' },
+      { day: 'Two days later · Thu 1:20 pm' },
+      { out: 'Hi Priya, this is Tend from the care team. What you told your guide meant a lot to everyone here. No ask in this text, just this: there is a referral link in your app that covers a real discount for someone you care about, and a program credit for you. It is there whenever, if ever, it feels right.' },
+      { inn: 'my brother has actually been asking about this' },
+      { out: 'Then tell him the honest version, ups and downs included. That lands better than anything we could write. And if he has clinical questions, the intro consult is with a real clinician, so he can ask the hard ones.' },
+      { sys: 'referral link opened · nothing further sends unless it is used' }
     ]
   };
 
@@ -748,7 +773,7 @@
     next();
   }
 
-  ['logistics', 'alumni'].forEach(function (key) {
+  ['logistics', 'alumni', 'referral'].forEach(function (key) {
     var btn = document.getElementById('play-' + key);
     btn.addEventListener('click', function () { playMini(key, btn); });
   });
