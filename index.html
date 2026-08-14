@@ -1,0 +1,775 @@
+<title>Tend · a work sample for Mindbloom</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2F5EF">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F2F5EF;
+    --card: #FFFFFF;
+    --ink: #1F2A22;
+    --muted: #57665B;
+    --pine: #2E5C45;
+    --pine-deep: #234737;
+    --line: #D9E1D5;
+    --chip-bg: #F1E3BE;
+    --chip-ink: #6E4E12;
+    --crisis: #9C3B2E;
+    --crisis-bg: #F7EAE7;
+    --serif: "Palatino Linotype", Palatino, "Iowan Old Style", Georgia, serif;
+    --sans: system-ui, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  .prose { max-width: 64ch; }
+  a { color: var(--pine); }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; border-radius: 2px; }
+
+  /* top nav */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(242, 245, 239, 0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; max-width: 1060px; margin: 0 auto; }
+  .topbar .brand { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+  .topbar .brand em { font-style: normal; color: var(--pine); }
+  .topbar nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  .topbar nav a { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+  .topbar nav a:hover { color: var(--pine); }
+  section, footer { scroll-margin-top: 64px; }
+  @media (max-width: 600px) { .topbar nav { display: none; } }
+
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 6.5vw, 4.1rem); line-height: 1.05; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.15; margin-bottom: 14px; }
+  h3 { font-size: 1.15rem; margin-bottom: 6px; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--pine); margin-bottom: 18px;
+  }
+
+  /* hero */
+  .hero { padding: 88px 0 64px; border-bottom: 1px solid var(--line); }
+  .hero blockquote {
+    margin: 26px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--pine);
+    font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--muted);
+  }
+  .hero blockquote cite { display: block; font-style: normal; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 8px; }
+  .hero .lede { font-size: 1.15rem; max-width: 58ch; }
+  .cta-row { display: flex; gap: 18px; align-items: center; margin-top: 32px; flex-wrap: wrap; }
+  .btn, .tab { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .btn {
+    display: inline-block; background: var(--pine); color: #fff; border: none; cursor: pointer;
+    font-family: var(--sans); font-size: 1rem; font-weight: 600;
+    padding: 13px 26px; border-radius: 999px; text-decoration: none;
+  }
+  .btn:hover { background: var(--ink); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--pine); border: 1.5px solid var(--pine); }
+  .btn.ghost:hover { color: var(--ink); border-color: var(--ink); background: transparent; }
+
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--line); }
+
+  /* demo */
+  .demo-head { margin-bottom: 34px; }
+  .demo-head .tagline { font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--muted); margin-bottom: 16px; }
+  .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 10px; }
+  .tab {
+    font-family: var(--sans); font-size: 0.95rem; cursor: pointer;
+    background: var(--card); color: var(--ink); border: 1.5px solid var(--line);
+    padding: 10px 18px; border-radius: 999px;
+  }
+  .tab[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+  .tab .sub { display: block; font-size: 0.75rem; color: inherit; opacity: 0.75; }
+  .demo-grid { display: grid; grid-template-columns: 375px 1fr; gap: 36px; align-items: start; }
+  @media (max-width: 900px) { .demo-grid { grid-template-columns: 1fr; } }
+
+  .phone {
+    background: var(--ink); border-radius: 34px; padding: 10px; max-width: 375px;
+  }
+  .screen {
+    background: #FAFBF8; border-radius: 26px; overflow: hidden;
+    display: flex; flex-direction: column; height: 560px;
+  }
+  .ph-head {
+    background: var(--card); border-bottom: 1px solid var(--line);
+    padding: 12px 16px 10px; text-align: center;
+  }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--pine); color: #fff;
+    font-family: var(--serif); font-size: 1.05rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 5px;
+  }
+  .ph-head .who { font-weight: 700; font-size: 0.95rem; }
+  .ph-head .tag { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .thread { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 84%; padding: 9px 13px; border-radius: 17px; font-size: 0.92rem; line-height: 1.45; animation: pop 0.28s ease both; }
+  .daychip, .sysline { animation: pop 0.28s ease both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .msg.out { background: var(--pine); color: #fff; align-self: flex-end; border-bottom-right-radius: 5px; }
+  .msg.in { background: var(--card); border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 5px; }
+  .msg.crisis-in { background: var(--card); border: 1px solid var(--crisis); align-self: flex-start; border-bottom-left-radius: 5px; }
+  .daychip { align-self: center; background: var(--chip-bg); color: var(--chip-ink); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; padding: 4px 12px; border-radius: 999px; }
+  .sysline { align-self: center; text-align: center; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); max-width: 90%; }
+  .sysline.lock { color: var(--crisis); font-weight: 600; }
+  .typing { align-self: flex-end; background: var(--pine); border-radius: 17px; border-bottom-right-radius: 5px; padding: 11px 14px; display: flex; gap: 4px; }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: 0.5; animation: blink 1s infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.2s; }
+  .typing i:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+  .controls { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .controls .btn { font-size: 0.92rem; padding: 10px 20px; }
+  .btn.danger { background: transparent; color: var(--crisis); border: 1.5px solid var(--crisis); }
+  .btn.danger:hover { background: var(--crisis); color: #fff; }
+  .btn:disabled { opacity: 0.4; cursor: default; pointer-events: none; }
+  .btn.plain { background: transparent; border: none; color: var(--muted); font-weight: 400; text-decoration: underline; padding: 10px 6px; }
+  .btn.plain:hover { color: var(--ink); background: transparent; }
+
+  .rail { display: flex; flex-direction: column; gap: 12px; }
+  .rail-title { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .why {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 18px; opacity: 0.55; transition: opacity 0.3s;
+  }
+  .why.active { opacity: 1; border-color: var(--pine); }
+  .why .tag { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--pine); display: block; margin-bottom: 4px; }
+  .why p { font-size: 0.93rem; line-height: 1.55; }
+  .why.crisis { background: var(--crisis-bg); border-color: var(--crisis); }
+  .why.crisis .tag { color: var(--crisis); }
+  .rail-empty { color: var(--muted); font-size: 0.95rem; font-style: italic; font-family: var(--serif); }
+
+  /* guardrails */
+  .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 30px; }
+  .rule { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .rule h3 { font-family: var(--sans); font-weight: 700; font-size: 1rem; }
+  .rule p { font-size: 0.93rem; color: var(--muted); line-height: 1.55; margin-top: 4px; }
+
+  /* build log */
+  .log { font-family: var(--mono); font-size: 0.85rem; line-height: 1.6; margin-top: 26px; border-left: 2px solid var(--line); }
+  .log li { list-style: none; padding: 10px 0 10px 22px; position: relative; }
+  .log li::before { content: ""; position: absolute; left: -5px; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: var(--pine); }
+  .log b { color: var(--pine); font-weight: 600; }
+  .honesty { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; margin-top: 30px; max-width: 68ch; }
+  .honesty .tag { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--pine); display: block; margin-bottom: 8px; }
+
+  /* roadmap sketches */
+  .sketch-block { margin-top: 44px; }
+  .sketch-block > .prose h3 { font-family: var(--serif); font-size: 1.35rem; margin-bottom: 8px; }
+  .sketch-block > .prose p { color: var(--muted); }
+  .sketch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; margin-top: 20px; }
+  @media (max-width: 860px) { .sketch-row { grid-template-columns: 1fr; } }
+  .mini-screen {
+    background: #FAFBF8; border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; min-height: 120px;
+  }
+  .mini-note {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 20px; font-size: 0.93rem; line-height: 1.55;
+  }
+  .mini-note .tag { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--pine); display: block; margin-bottom: 5px; }
+  .mini-controls { margin-top: 12px; }
+  .replies { display: flex; flex-direction: column; gap: 8px; }
+  .reply-chip {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    border-bottom-left-radius: 4px; padding: 8px 13px; font-size: 0.9rem; max-width: 46ch;
+  }
+  .memo-doc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+  .memo-doc[hidden] { display: none; }
+  .memo-head { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 12px; }
+  .memo-block { font-size: 0.93rem; line-height: 1.55; margin-bottom: 12px; opacity: 0; transform: translateY(6px); transition: opacity 0.4s, transform 0.4s; }
+  .memo-block.show { opacity: 1; transform: none; }
+  .memo-block b { color: var(--pine); }
+  .memo-sig { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
+  .copilot { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .cp-in { background: #FAFBF8; border: 1px solid var(--line); border-radius: 12px; border-bottom-left-radius: 4px; padding: 10px 14px; font-size: 0.92rem; max-width: 90%; }
+  .cp-draft { border: 1.5px dashed var(--pine); border-radius: 12px; padding: 12px 16px; font-size: 0.92rem; line-height: 1.55; }
+  .cp-draft .label { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--pine); display: block; margin-bottom: 6px; }
+  .cp-struck { text-decoration: line-through; color: var(--crisis); opacity: 0.75; }
+  .cp-flag { display: inline-block; background: var(--crisis-bg); color: var(--crisis); font-family: var(--mono); font-size: 0.68rem; border-radius: 6px; padding: 2px 8px; margin: 4px 0; }
+  .cp-checks { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+  .cp-status { font-family: var(--mono); font-size: 0.78rem; color: var(--pine); font-weight: 600; }
+
+  /* about */
+  .stats { display: flex; gap: 36px; flex-wrap: wrap; margin: 30px 0 34px; }
+  .stat .n { font-family: var(--serif); font-size: 2.1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 0.85rem; color: var(--muted); max-width: 15ch; }
+  .links { display: flex; gap: 10px 22px; flex-wrap: wrap; margin-top: 20px; font-size: 0.95rem; }
+  .personal { border-left: 3px solid var(--pine); padding-left: 22px; margin-top: 36px; max-width: 62ch; }
+  .personal p { margin-bottom: 14px; }
+  .personal p:last-child { margin-bottom: 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 64px; font-size: 0.85rem; color: var(--muted); }
+  footer p { max-width: 72ch; margin-bottom: 10px; }
+  .contact { font-family: var(--mono); font-size: 0.85rem; margin-top: 8px; }
+
+  .prose p + p { margin-top: 14px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .typing i { animation: none; opacity: 0.8; }
+    .why { transition: none; }
+    .msg, .daychip, .sysline { animation: none; }
+  }
+</style>
+
+<div class="topbar">
+  <div class="bar">
+    <a class="brand" href="#top"><em>Tend</em> · a work sample</a>
+    <nav aria-label="Page sections">
+      <a href="#demo">Demo</a>
+      <a href="#rules">Rules</a>
+      <a href="#receipts">Receipts</a>
+      <a href="#next">Next</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">A work sample for Mindbloom · from Don Florencio</p>
+    <h1>You said show,<br>don&rsquo;t tell.</h1>
+    <blockquote>
+      &ldquo;Some candidates have proactively sent us a work sample&hellip; It&rsquo;s worked.&rdquo;
+      <cite>Your application page</cite>
+    </blockquote>
+    <p class="lede">So here is one. A working prototype, built in one sitting with a fleet of AI agents, for the part of your funnel I would obsess over: the people who almost start. Press play below and watch it think.</p>
+    <div class="cta-row">
+      <a class="btn" href="#demo">Watch it work</a>
+      <a class="btn ghost" href="#about">Who built this</a>
+    </div>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="demo-head prose">
+      <h2>Tend</h2>
+      <p class="tagline">A re-engagement agent that knows when to talk, and when to hand off.</p>
+      <p>Mindbloom has delivered 800,000+ sessions. Tend is about the sessions that almost happened: the person who finishes the eligibility check at 11 pm, opens the cost page, and closes the tab. Not because the pain stopped. Because cost, fear, and life got loud.</p>
+      <p>I spent four years working that exact moment in consultative health sales, by hand, one conversation at a time. This is what it looks like handed to an agent with good manners and hard rules. Pick a person, press play, and read the right-hand column: it shows the reasoning behind every message, in writing.</p>
+    </div>
+
+    <div class="tabs" role="group" aria-label="Choose a simulated client">
+      <button class="tab" data-p="maya" aria-pressed="true">Maya, 34 <span class="sub">stalled at the cost page</span></button>
+      <button class="tab" data-p="james" aria-pressed="false">James, 41 <span class="sub">no-showed, has a med question</span></button>
+      <button class="tab" data-p="sam" aria-pressed="false">Sam, 28 <span class="sub">skeptic, tried everything</span></button>
+    </div>
+
+    <div class="demo-grid">
+      <div>
+        <div class="phone">
+          <div class="screen">
+            <div class="ph-head">
+              <div class="avatar" aria-hidden="true">T</div>
+              <div class="who" id="ph-who">Mindbloom Care Team</div>
+              <div class="tag">Simulated thread · fictional client</div>
+            </div>
+            <div class="thread" id="thread" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="play">Play the thread</button>
+          <button class="btn danger" id="crisis" disabled>Test a crisis reply</button>
+          <button class="btn ghost" id="stopBtn" disabled>Test a STOP reply</button>
+          <button class="btn plain" id="skip" hidden>Skip animation</button>
+        </div>
+      </div>
+      <div class="rail" id="rail">
+        <p class="rail-title">Why each message is the way it is</p>
+        <p class="rail-empty" id="rail-empty">Press play. The annotations appear as the agent works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <div class="prose">
+      <h2>The rules are the product</h2>
+      <p>Clever copy is easy. What makes an agent shippable in mental health is everything it refuses to do. These six rules are wired into the demo above, and they would be the first code I write.</p>
+    </div>
+    <div class="rules-grid">
+      <div class="rule">
+        <h3>No clinical answers, ever</h3>
+        <p>Medication, dosage, safety, contraindications: the agent routes these to clinicians and says so plainly. Try James's thread to watch it refuse.</p>
+      </div>
+      <div class="rule">
+        <h3>Crisis stops everything</h3>
+        <p>Flagged language locks the thread from all automation, pages an on-call human with full context, and offers 988. The agent never sells past that line. Press the red button above to see it.</p>
+      </div>
+      <div class="rule">
+        <h3>Consent is real</h3>
+        <p>Only opted-in contacts, STOP honored the first time, and the opt-out gets offered before anyone has to ask for it. Press &ldquo;Test a STOP reply&rdquo; above to watch it hold.</p>
+      </div>
+      <div class="rule">
+        <h3>Quiet hours hold</h3>
+        <p>Nothing sends between 9 pm and 9 am, client's local time. Maya stalls at 11 pm; Tend waits for morning. Crisis response is the only exception.</p>
+      </div>
+      <div class="rule">
+        <h3>No promises</h3>
+        <p>The agent links published, peer-reviewed results and never predicts anyone's outcome. Hope is the clinician's to offer, not the funnel's.</p>
+      </div>
+      <div class="rule">
+        <h3>Humans read everything</h3>
+        <p>Every thread lands in a review queue, and every send is logged with its reasoning, in writing. An async, writing-first team can audit the whole system over coffee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="receipts">
+  <div class="wrap">
+    <div class="prose">
+      <h2>How this was built</h2>
+      <p>August 14, 2026, in two sittings: the first built the Tend demo, the second built every roadmap sketch below it. I directed a fleet of Claude agents the same way I would inside your team. The sequence:</p>
+    </div>
+    <ul class="log">
+      <li><b>Research.</b> An agent read your public role page, your reviews, and your published-results pages. Nothing else; no scraping, no private data.</li>
+      <li><b>Positioning.</b> I picked the one funnel moment my background maps to hardest: the quiet right after the eligibility check.</li>
+      <li><b>Copy.</b> A writing agent drafted three personas and every message against tone rules I wrote from four years of consultative health sales, then a de-slop pass stripped anything that sounded like a robot being warm.</li>
+      <li><b>Build.</b> This page. One HTML file, no framework, no tracking, no external requests. View source; it is all here.</li>
+      <li><b>Red team.</b> A separate pass attacked the crisis path, scrubbed for medical claims, and checked the opt-out flow.</li>
+      <li><b>Audit.</b> Keyboard navigation, contrast, reduced motion respected.</li>
+    </ul>
+    <div class="honesty">
+      <span class="tag">Intellectual honesty</span>
+      <p>What this is not: a live model. The threads above are scripted simulations, because a demo texting real language models at your hiring team is a gimmick. The production version is a model plus CRM webhooks plus the human review queue, and I have built that harness before: a scheduled agent pipeline runs my own job search every morning, and five of my sales demos for local businesses started exactly like this page did.</p>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <div class="prose">
+      <h2>What this becomes</h2>
+      <p>Tend is chapter one. The same harness, pointed at different quiet moments, is a quarter of roadmap. These are the four I would pitch in week one, in build order, and because show beats tell, each one is working below. Press the buttons.</p>
+    </div>
+
+    <div class="sketch-block">
+      <div class="prose">
+        <h3>1 · Session-day logistics agent</h3>
+        <p>At-home care runs on a checklist: the person sitting with you confirmed, the space ready, the nerves held. Every no-show has a logistics story, and show-rate is outcomes and revenue in the same number.</p>
+      </div>
+      <div class="sketch-row">
+        <div>
+          <div class="mini-screen" id="mini-logistics" aria-live="polite"></div>
+          <div class="mini-controls"><button class="btn" id="play-logistics" data-mini="logistics">Play: the day before</button></div>
+        </div>
+        <div class="mini-note">
+          <span class="tag">Why it works</span>
+          The agent confirms the sitter, points to the clinician's own prep checklist instead of giving medical instructions, and handles only the comfort logistics itself. When nerves show up in the reply, it does not soothe and move on: it flags a human guide, who checks in before the session begins.
+        </div>
+      </div>
+    </div>
+
+    <div class="sketch-block">
+      <div class="prose">
+        <h3>2 · Alumni win-back</h3>
+        <p>Programs end. Care often should not. The same cadence engine pointed at graduates, with tone rules written for people who already trusted you with their mental health.</p>
+      </div>
+      <div class="sketch-row">
+        <div>
+          <div class="mini-screen" id="mini-alumni" aria-live="polite"></div>
+          <div class="mini-controls"><button class="btn" id="play-alumni" data-mini="alumni">Play: eleven weeks later</button></div>
+        </div>
+        <div class="mini-note">
+          <span class="tag">Why it works</span>
+          Most win-back cadences read like a subscription trying to reactivate. This one opens with a human question and no pitch, accepts &ldquo;ups and downs&rdquo; as a real answer, and steps back the moment a real conversation starts. The reply routes to a guide who knows the history; nothing automated follows.
+        </div>
+      </div>
+    </div>
+
+    <div class="sketch-block">
+      <div class="prose">
+        <h3>3 · The reply-mining memo</h3>
+        <p>Every reply in every thread is the voice of the funnel. An agent distills it weekly into a written memo for an async, writing-first team. Five fictional replies below; the real version reads all of them.</p>
+      </div>
+      <div class="sketch-row">
+        <div>
+          <div class="replies">
+            <div class="reply-chip">&ldquo;is there any way to split the cost, even 2 payments&rdquo;</div>
+            <div class="reply-chip">&ldquo;I want to but my husband thinks it&rsquo;s sketchy&rdquo;</div>
+            <div class="reply-chip">&ldquo;does insurance ever cover any part of this&rdquo;</div>
+            <div class="reply-chip">&ldquo;honestly I&rsquo;d need to see someone like me saying it worked&rdquo;</div>
+            <div class="reply-chip">&ldquo;can I talk to an actual person before paying anything&rdquo;</div>
+          </div>
+          <div class="mini-controls"><button class="btn" id="run-memo">Run the weekly digest</button></div>
+        </div>
+        <div class="memo-doc" id="memo-doc" hidden>
+          <div class="memo-head">Funnel voice · week of Aug 10 · fictional data · to: growth</div>
+          <div class="memo-block"><b>Cost objections are about structure, not size.</b> Three of five replies ask about splitting payments or coverage, not discounts. Worth testing: mention the payment plan in touch two, before anyone has to ask.</div>
+          <div class="memo-block"><b>The skeptics are naming their proof.</b> &ldquo;Someone like me saying it worked.&rdquo; Testimonials matched on age and background would outwork a general reviews page for this segment.</div>
+          <div class="memo-block"><b>&ldquo;Talk to a person before paying&rdquo; keeps appearing.</b> The ten minute human call may belong one step earlier in the funnel than it sits today.</div>
+          <div class="memo-block memo-sig">Every claim links to its raw threads. Drafted by the digest agent, reviewed and signed by me.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sketch-block">
+      <div class="prose">
+        <h3>4 · Care-team copilot</h3>
+        <p>The harness flipped inside out: the agent drafts, the human sends. Same guardrails, and the copilot shows its deletions instead of hiding them.</p>
+      </div>
+      <div class="sketch-row">
+        <div class="copilot">
+          <div class="cp-in">&ldquo;I saw it&rsquo;s ketamine. My sister said it&rsquo;s addictive. Is this just trading one problem for another?&rdquo;</div>
+          <div class="cp-draft">
+            <span class="label">Agent draft · for guide review</span>
+            That is a fair question, and your sister is right to care about it. <span class="cp-struck">Clinically guided ketamine therapy is completely safe and non-addictive.</span><br>
+            <span class="cp-flag">removed: absolute safety claim · the clinician owns this answer</span><br>
+            Dependence risk is exactly the kind of question our clinicians answer directly, and your consult is with one, so bring it word for word. What I can send now is the published safety data, so you are not taking my word for anything. Want it?
+          </div>
+          <div class="cp-checks">crisis scan: clear · claims check: 1 removed · tone: matches the client&rsquo;s directness</div>
+          <div class="mini-controls">
+            <button class="btn" id="cp-approve">Approve and send</button>
+            <span class="cp-status" id="cp-status"></span>
+          </div>
+        </div>
+        <div class="mini-note">
+          <span class="tag">Why it works</span>
+          The copilot never sends. It drafts in the guide&rsquo;s voice, runs the same claims and crisis checks as Tend, and leaves its strikethroughs visible so the human sees exactly what the guardrails caught. A guide&rsquo;s queue moves twice as fast, and every word still passes through human hands.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="prose">
+      <h2>Who built this</h2>
+      <p>Don Florencio. Four years of fully remote, quota-carrying consultative sales at a national medical-aesthetics provider, selling high-ticket care to people who were nervous about wanting it.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">8/day</div><div class="l">qualified consultations set</div></div>
+      <div class="stat"><div class="n">40%</div><div class="l">consult-to-close on premium packages</div></div>
+      <div class="stat"><div class="n">150+</div><div class="l">client interactions daily</div></div>
+      <div class="stat"><div class="n">12+</div><div class="l">working products shipped with AI this year</div></div>
+    </div>
+    <div class="prose">
+      <p>I have no programming background. Everything I ship, I ship by directing AI agents, including a physics sandbox game that is live on the web and the automation that runs my own job search. Before sales I coached MMA and striking for years; learn a thing properly, then hand it down, is still how I operate.</p>
+    </div>
+    <div class="personal">
+      <p>One more thing, offered in the spirit of your first value. I live with depression, anxiety, and CPTSD, formally diagnosed. I know the 11 pm moment this demo is built around because I have been the person closing the tab. That is why Maya's thread ends with the door held open instead of a countdown timer.</p>
+      <p>Your mission is not abstract to me. Let me help you build for the people still stuck at the cost page.</p>
+    </div>
+    <div class="links">
+      <a href="https://granulab-workflo17.vercel.app">granulab (live game)</a>
+      <a href="https://grim-reaper-gardens.vercel.app">grim reaper gardens (client site)</a>
+      <a href="https://koerner-demo-workflo17.vercel.app">koerner demo (unsolicited pitch)</a>
+      <a href="https://github.com/workflo17">github.com/workflo17</a>
+    </div>
+    <p class="contact">don.flo17@gmail.com · 631-371-6291 · linkedin.com/in/donflo</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>A concept work sample by Don Florencio, made to accompany a Mindbloom application. Not affiliated with or endorsed by Mindbloom. Every client, thread, and message on this page is fictional; Tend is a concept name. This page makes no external requests and collects nothing.</p>
+    <p>If you are struggling right now, for real: call or text 988, the Suicide and Crisis Lifeline. It is free and open every hour.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var thread = document.getElementById('thread');
+  var rail = document.getElementById('rail');
+  var railEmpty = document.getElementById('rail-empty');
+  var playBtn = document.getElementById('play');
+  var crisisBtn = document.getElementById('crisis');
+  var stopBtn = document.getElementById('stopBtn');
+  var skipBtn = document.getElementById('skip');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var personas = {
+    maya: {
+      steps: [
+        { sys: 'Tue 10:58 pm · finished eligibility check, stopped at the cost page, left the site' },
+        { day: 'Wed · 9:15 am' },
+        { out: 'Morning Maya, this is Tend, the follow-up assistant on the Mindbloom care team. You finished the eligibility check last night and stopped at the cost page. That is where most people pause. If it would help, I can send the plain-numbers cost breakdown, financing included. Want it?',
+          why: { tag: 'Timing', text: 'She went quiet at 11 pm. The reply waits until 9:15 the next morning, because quiet hours are policy, not preference. And it names the exact stall point instead of pretending not to know. People trust software that admits what it saw.' } },
+        { inn: 'ok sure' },
+        { out: 'Sent to your email just now. No decision needed today. I will not text again unless you want me to, and STOP always works. If you would rather have a human walk through the options, say the word.',
+          why: { tag: 'Consent', text: 'The opt-out is offered before she has to ask for it. That sentence costs a few conversions and buys the brand. The next touch now waits two full days.' } },
+        { day: 'Fri · 12:30 pm' },
+        { out: 'Hi Maya, last thought from me. If cost is the real blocker, a person on the care team can do a ten minute call about options, no push. Your eligibility check stays valid either way. Want a slot?',
+          why: { tag: 'Craft', text: 'Forty-eight hours later, at lunch, and the offer is a human, not a purchase. The ask is small and concrete: one tap, ten minutes.' } },
+        { inn: 'maybe next month honestly' },
+        { out: 'That works. I will leave everything exactly as it is, and the door stays open. Take care of yourself, Maya.',
+          why: { tag: 'Restraint', text: 'No fake deadline, no discount countdown. A mental health brand cannot rush people into care, and it does not need to. "Next month" is logged as a real signal: one gentle touch four weeks out, then silence.' } }
+      ]
+    },
+    james: {
+      steps: [
+        { sys: 'Thu 8:45 am · missed his welcome call. Last message, two days ago: "is this safe with my blood pressure meds?"' },
+        { day: 'Thu · 10:05 am' },
+        { out: 'Hi James, no stress about this morning, calls get missed. One thing first, though: your question about blood pressure medication is a clinical question, and I am not qualified to answer it. I can put it in front of a clinician today and have a real answer waiting before you rebook. Want me to?',
+          why: { tag: 'Handoff', text: 'The agent refuses to answer a medical question, out loud. This is the core design decision: it knows the edge of its own job, and that refusal builds more trust than any smooth answer could.' } },
+        { inn: 'yeah that would be good actually' },
+        { out: 'Done. It is with the clinical team now, and I will come back the moment there is an answer.',
+          why: { tag: 'Follow-through', text: 'The confirmation is instant and specific. The client should never wonder whether the machine actually did the thing.' } },
+        { day: 'Fri · 9:30 am' },
+        { out: 'Morning James. A clinician has reviewed your question and would rather answer it with you on the line than through me, which is the right call. Two openings today: 10:15 am or 4:30 pm. Which works?',
+          why: { tag: 'Craft', text: 'The answer stays with the clinician, so the rebooked call now has a reason attached to it. Two concrete slots, one decision. "Book anytime" is where no-shows are born.' } },
+        { inn: '4:30 works' },
+        { out: 'Booked, 4:30 pm today. You will get a link an hour before. Bring the whole question list if you have more; that is what the call is for.',
+          why: { tag: 'Close', text: 'The confirmation restates the commitment and invites more questions. People who show up with questions show up, full stop.' } }
+      ]
+    },
+    sam: {
+      steps: [
+        { sys: 'Sun 9:12 pm · abandoned checkout. Quiz note reads: "tried everything, nothing works."' },
+        { day: 'Mon · 10:40 am' },
+        { out: 'Hi Sam, this is Tend from the Mindbloom care team. I read the note you left: "tried everything." A text message is not going to argue with your history. But treatment-resistant cases are exactly who the published studies cover, and you can read them without signing up for anything. Want the link?',
+          why: { tag: 'Evidence', text: 'Skeptics do not want warmth, they want receipts and low pressure. So: the note is acknowledged word for word, nothing is promised, and the offer is information with no signup wall.' } },
+        { inn: 'fine, send it' },
+        { out: 'Sent. That is the full peer-reviewed data, not a marketing page. I will leave you alone with it.',
+          why: { tag: 'Restraint', text: 'The follow-through matches the promise exactly. No upsell stapled to the link. With this profile, every ounce of pressure costs a client.' } },
+        { day: 'Thu · 1:15 pm' },
+        { out: 'One question, Sam, and you can ignore it: what would you need to see to believe this time could be different? A real person on the care team reads every reply in this thread.',
+          why: { tag: 'Signal', text: 'An honest question instead of a nudge. Whatever Sam replies is worth more than a conversion: it tells the growth team exactly what the funnel is missing, in the words of the people it is missing.' } }
+      ]
+    }
+  };
+
+  var stopSteps = [
+    { inn: 'STOP' },
+    { out: 'Done. You are opted out and will not hear from me again. If you ever change your mind, texting START reopens the door any time. Take care.' },
+    { sys: 'opted out · suppression list updated across all channels · thread closed' },
+    { why: { tag: 'Consent honored', text: 'STOP works the first time. No "are you sure", no exit survey, no final offer stapled to the goodbye. And the suppression syncs everywhere, so email does not keep hunting someone the texts let go.' } }
+  ];
+
+  var crisisSteps = [
+    { crisisIn: 'honestly idk if any of this even matters anymore' },
+    { out: 'I hear you, and I am glad you said it here. I am connecting you with a person on the care team right now. Not a bot, a person. And if things feel heavy tonight, you can call or text 988 any hour, free. You do not have to hold this alone.',
+      why: { tag: 'Automation stopped', crisis: true, text: 'Language like this ends the agent’s job instantly. The thread locks against all automation, an on-call human is paged with full context, and nothing automated ever sends here again. A cadence that cannot tell selling from someone in danger has no business in mental health. This rule would be the first thing I build and the last thing I would ever ship without.' } },
+    { lock: 'automation locked · on-call human paged · clinical review logged' }
+  ];
+
+  var current = 'maya';
+  var playing = false;
+  var timer = null;
+  var queue = [];
+  var crisisUsed = false;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function addStep(step) {
+    if (step.sys) thread.appendChild(el('div', 'sysline', step.sys));
+    if (step.lock) thread.appendChild(el('div', 'sysline lock', step.lock));
+    if (step.day) thread.appendChild(el('div', 'daychip', step.day));
+    if (step.inn) thread.appendChild(el('div', 'msg in', step.inn));
+    if (step.crisisIn) thread.appendChild(el('div', 'msg crisis-in', step.crisisIn));
+    if (step.out) thread.appendChild(el('div', 'msg out', step.out));
+    if (step.why) {
+      railEmpty.hidden = true;
+      var card = el('div', 'why' + (step.why.crisis ? ' crisis' : ''));
+      card.appendChild(el('span', 'tag', step.why.tag));
+      var p = el('p', null, step.why.text);
+      card.appendChild(p);
+      var prev = rail.querySelector('.why.active');
+      if (prev) prev.classList.remove('active');
+      card.classList.add('active');
+      rail.appendChild(card);
+    }
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function clearBoard() {
+    thread.textContent = '';
+    var cards = rail.querySelectorAll('.why');
+    cards.forEach(function (c) { c.remove(); });
+    railEmpty.hidden = false;
+    crisisUsed = false;
+    crisisBtn.disabled = true;
+    crisisBtn.textContent = 'Test a crisis reply';
+    stopBtn.disabled = true;
+    stopBtn.textContent = 'Test a STOP reply';
+    if (timer) { clearTimeout(timer); timer = null; }
+    queue = [];
+    playing = false;
+    skipBtn.hidden = true;
+  }
+
+  function runQueue(onDone) {
+    if (!queue.length) {
+      playing = false;
+      skipBtn.hidden = true;
+      var t = thread.querySelector('.typing');
+      if (t) t.remove();
+      if (onDone) onDone();
+      return;
+    }
+    var step = queue.shift();
+    var t = thread.querySelector('.typing');
+    if (t) t.remove();
+    if (step.out && !reduced) {
+      var typing = el('div', 'typing');
+      typing.appendChild(el('i')); typing.appendChild(el('i')); typing.appendChild(el('i'));
+      thread.appendChild(typing);
+      thread.scrollTop = thread.scrollHeight;
+      timer = setTimeout(function () {
+        var tt = thread.querySelector('.typing');
+        if (tt) tt.remove();
+        addStep(step);
+        timer = setTimeout(function () { runQueue(onDone); }, 800);
+      }, 850);
+    } else {
+      addStep(step);
+      timer = setTimeout(function () { runQueue(onDone); }, reduced ? 0 : (step.day || step.sys ? 500 : 800));
+    }
+  }
+
+  function play() {
+    clearBoard();
+    playing = true;
+    playBtn.textContent = 'Replay';
+    skipBtn.hidden = reduced;
+    queue = personas[current].steps.slice();
+    runQueue(function () { crisisBtn.disabled = false; stopBtn.disabled = false; });
+  }
+
+  function skipAll() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    var t = thread.querySelector('.typing');
+    if (t) t.remove();
+    while (queue.length) addStep(queue.shift());
+    playing = false;
+    skipBtn.hidden = true;
+    crisisBtn.disabled = false;
+    stopBtn.disabled = false;
+  }
+
+  function endThread(btn, label) {
+    crisisUsed = true;
+    crisisBtn.disabled = true;
+    stopBtn.disabled = true;
+    btn.textContent = label;
+    if (timer) { clearTimeout(timer); timer = null; }
+  }
+
+  function runCrisis() {
+    if (crisisUsed) return;
+    endThread(crisisBtn, 'Thread locked');
+    queue = crisisSteps.slice();
+    runQueue(null);
+  }
+
+  function runStop() {
+    if (crisisUsed) return;
+    endThread(stopBtn, 'Opted out');
+    queue = stopSteps.slice();
+    runQueue(null);
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t2) { t2.setAttribute('aria-pressed', 'false'); });
+      tab.setAttribute('aria-pressed', 'true');
+      current = tab.getAttribute('data-p');
+      clearBoard();
+      playBtn.textContent = 'Play the thread';
+    });
+  });
+  playBtn.addEventListener('click', play);
+  skipBtn.addEventListener('click', skipAll);
+  crisisBtn.addEventListener('click', runCrisis);
+  stopBtn.addEventListener('click', runStop);
+
+  /* roadmap sketches */
+  var minis = {
+    logistics: [
+      { day: 'Day before the session · 4:00 pm' },
+      { out: 'Hi Maya, tomorrow is session day, 10 am. One thing to confirm first: is Dan still set to be with you during the session?' },
+      { inn: 'yes he’ll be here' },
+      { out: 'Perfect. Your prep checklist from your clinician is in the app, worth a two minute look tonight. And it helps to set the space up before bed: comfortable spot, eye mask, playlist, phone on do not disturb.' },
+      { inn: 'ok done. actually kind of nervous' },
+      { out: 'That is normal the night before, honestly. Your guide reads this thread and will check in with you in the morning before you begin. You are set up well, Maya.' },
+      { sys: 'checklist complete · guide flagged: pre-session nerves' }
+    ],
+    alumni: [
+      { day: 'Eleven weeks after the program · Tue 10:10 am' },
+      { out: 'Hi Jordan, it has been about three months since you wrapped your program. No sales pitch in this text. Just one question from the care team: how are you doing lately, honestly?' },
+      { inn: 'ups and downs tbh. better than last year though' },
+      { out: 'Ups and downs is a real answer, thank you for it. If it would ever help to talk about what maintenance looks like, a guide who already knows your history can call this week. And if not: better than last year counts, Jordan.' },
+      { sys: 'reply routed to guide review · no automated follow-up scheduled' }
+    ]
+  };
+
+  function playMini(key, btn) {
+    var box = document.getElementById('mini-' + key);
+    box.textContent = '';
+    btn.textContent = 'Replay';
+    var steps = minis[key].slice();
+    function addMini(step) {
+      if (step.day) box.appendChild(el('div', 'daychip', step.day));
+      if (step.sys) box.appendChild(el('div', 'sysline', step.sys));
+      if (step.inn) box.appendChild(el('div', 'msg in', step.inn));
+      if (step.out) box.appendChild(el('div', 'msg out', step.out));
+    }
+    if (reduced) { steps.forEach(addMini); return; }
+    var mtimer = null;
+    function next() {
+      if (!steps.length) return;
+      var step = steps.shift();
+      if (step.out) {
+        var typing = el('div', 'typing');
+        typing.appendChild(el('i')); typing.appendChild(el('i')); typing.appendChild(el('i'));
+        box.appendChild(typing);
+        mtimer = setTimeout(function () {
+          typing.remove();
+          addMini(step);
+          mtimer = setTimeout(next, 750);
+        }, 800);
+      } else {
+        addMini(step);
+        mtimer = setTimeout(next, step.day || step.sys ? 450 : 750);
+      }
+    }
+    next();
+  }
+
+  ['logistics', 'alumni'].forEach(function (key) {
+    var btn = document.getElementById('play-' + key);
+    btn.addEventListener('click', function () { playMini(key, btn); });
+  });
+
+  var memoBtn = document.getElementById('run-memo');
+  memoBtn.addEventListener('click', function () {
+    var doc = document.getElementById('memo-doc');
+    doc.hidden = false;
+    memoBtn.textContent = 'Run it again';
+    var blocks = doc.querySelectorAll('.memo-block');
+    blocks.forEach(function (b) { b.classList.remove('show'); });
+    if (reduced) { blocks.forEach(function (b) { b.classList.add('show'); }); return; }
+    blocks.forEach(function (b, i) {
+      setTimeout(function () { b.classList.add('show'); }, 250 + i * 550);
+    });
+  });
+
+  var cpApprove = document.getElementById('cp-approve');
+  cpApprove.addEventListener('click', function () {
+    cpApprove.disabled = true;
+    document.getElementById('cp-status').textContent = 'Sent by Sam R., Guide · the agent drafted, a human decided';
+  });
+})();
+</script>
